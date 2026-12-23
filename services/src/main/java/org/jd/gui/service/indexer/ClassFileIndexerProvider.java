@@ -7,6 +7,7 @@
 
 package org.jd.gui.service.indexer;
 
+import org.jd.gui.util.AsmMetadata;
 import org.jd.gui.api.API;
 import org.jd.gui.api.model.Container;
 import org.jd.gui.api.model.Indexes;
@@ -71,7 +72,7 @@ public class ClassFileIndexerProvider extends AbstractIndexerProvider {
 
         try (InputStream inputStream = entry.getInputStream()) {
             // Index field, method, interfaces & super type
-            ClassReader classReader = new ClassReader(inputStream);
+            ClassReader classReader = AsmMetadata.read(inputStream);
             classReader.accept(classIndexer, SKIP_CODE|SKIP_DEBUG|SKIP_FRAMES);
 
             // Index descriptors
@@ -164,7 +165,7 @@ public class ClassFileIndexerProvider extends AbstractIndexerProvider {
 
         protected String name;
 
-        public ClassIndexer() { super(Opcodes.ASM7); }
+        public ClassIndexer() { super(Opcodes.ASM9); }
 
         @Override
         public void visit(int version, int access, String name, String signature, String superName, String[] interfaces) {
@@ -221,13 +222,13 @@ public class ClassFileIndexerProvider extends AbstractIndexerProvider {
     }
 
     protected class SignatureIndexer extends SignatureVisitor {
-        SignatureIndexer() { super(Opcodes.ASM7); }
+        SignatureIndexer() { super(Opcodes.ASM9); }
 
         @Override public void visitClassType(String name) { typeReferenceSet.add(name); }
     }
 
     protected class AnnotationIndexer extends AnnotationVisitor {
-        public AnnotationIndexer() { super(Opcodes.ASM7); }
+        public AnnotationIndexer() { super(Opcodes.ASM9); }
 
         @Override public void visitEnum(String name, String desc, String value) { descriptorSet.add(desc); }
 
@@ -242,7 +243,7 @@ public class ClassFileIndexerProvider extends AbstractIndexerProvider {
         protected AnnotationIndexer annotationIndexer;
 
         public FieldIndexer(AnnotationIndexer annotationIndexer) {
-            super(Opcodes.ASM7);
+            super(Opcodes.ASM9);
             this.annotationIndexer = annotationIndexer;
         }
 
@@ -263,7 +264,7 @@ public class ClassFileIndexerProvider extends AbstractIndexerProvider {
         protected AnnotationIndexer annotationIndexer;
 
         public MethodIndexer(AnnotationIndexer annotationIndexer) {
-            super(Opcodes.ASM7);
+            super(Opcodes.ASM9);
             this.annotationIndexer = annotationIndexer;
         }
 

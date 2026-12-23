@@ -97,7 +97,7 @@ variableModifier
     ;
 
 classDeclaration
-    : CLASS identifier typeParameters? (EXTENDS typeType)? (IMPLEMENTS typeList)? (
+    : ({"value".equals(_input.LT(1).getText())}? IDENTIFIER)? CLASS identifier typeParameters? (EXTENDS typeType)? (IMPLEMENTS typeList)? (
         PERMITS typeList
     )?
     classBody
