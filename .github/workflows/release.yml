@@ -29,10 +29,9 @@ jobs:
             echo "::error::No v* tag found in jd-gui"
             exit 1
           fi
-          # jd-core: latest v* tag on GitHub (not published to a Maven repository)
-          CORE_TAG=$(git ls-remote --tags --refs --sort=-v:refname https://github.com/asprenas/jd-core 'v*' | head -1 | sed 's#.*refs/tags/##')
-          if [ -z "$CORE_TAG" ]; then
-            echo "::error::No v* tag found in asprenas/jd-core"
+          CORE_TAG="v$(git show "$GUI_TAG:gradle.properties" | sed -n 's/^jdCoreVersion=//p')"
+          if [[ ! "$CORE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Missing or invalid jdCoreVersion in $GUI_TAG"
             exit 1
           fi
           echo "gui_tag=$GUI_TAG" >> "$GITHUB_OUTPUT"

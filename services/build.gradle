@@ -2,7 +2,7 @@ apply plugin: 'java-library'
 
 dependencies {
     api 'com.fifesoft:rsyntaxtextarea:3.6.3'
-    implementation 'org.ow2.asm:asm:9.8'
+    implementation 'org.ow2.asm:asm:9.11.1'
     implementation parent.jdCoreJitpack
         ? 'com.github.asprenas:jd-core:v' + parent.jdCoreVersion
         : 'org.jd:jd-core:' + parent.jdCoreVersion

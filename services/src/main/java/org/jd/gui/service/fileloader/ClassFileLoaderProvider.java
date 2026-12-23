@@ -7,6 +7,7 @@
 
 package org.jd.gui.service.fileloader;
 
+import org.jd.gui.util.AsmMetadata;
 import org.jd.gui.api.API;
 import org.jd.gui.util.exception.ExceptionUtil;
 import org.objectweb.asm.ClassReader;
@@ -30,7 +31,7 @@ public class ClassFileLoaderProvider extends AbstractTypeFileLoaderProvider {
     @Override
     public boolean load(API api, File file) {
         try (BufferedInputStream bis = new BufferedInputStream(new FileInputStream(file))) {
-            ClassReader classReader = new ClassReader(bis);
+            ClassReader classReader = AsmMetadata.read(bis);
             String pathInFile = classReader.getClassName().replace("/", File.separator) + ".class";
 
             return load(api, file, pathInFile);
